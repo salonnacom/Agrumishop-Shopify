@@ -7,6 +7,7 @@ if (!customElements.get('pallet-builder')) {
       connectedCallback() {
         this.min = parseInt(this.dataset.min, 10);
         this.palletSize = parseInt(this.dataset.pallet, 10);
+        this.kgPerCrate = parseFloat(this.dataset.kg) || 10;
         this.tiers = this.dataset.tiers
           .split(',')
           .map((t) => t.split(':').map(Number))
@@ -67,7 +68,7 @@ if (!customElements.get('pallet-builder')) {
         const totalCents = Math.round((fullCents * (100 - pct)) / 100);
         const pallets = crates ? Math.ceil(crates / this.palletSize) : 0;
         this.querySelector('[data-crates]').textContent = crates;
-        this.querySelector('[data-kg]').textContent = crates * 10;
+        this.querySelector('[data-kg]').textContent = `circa ${Math.round(crates * this.kgPerCrate)}`;
         this.querySelector('[data-pallets]').textContent = `${pallets} ${pallets === 1 ? 'bancale' : 'bancali'}`;
         this.querySelector('[data-total]').textContent = this.formatMoney(totalCents);
         const fullEl = this.querySelector('[data-total-full]');
@@ -75,7 +76,7 @@ if (!customElements.get('pallet-builder')) {
         fullEl.textContent = this.formatMoney(fullCents);
 
         this.querySelectorAll('.pallet-builder__tiers tr[data-tier]').forEach((row) =>
-          row.classList.toggle('is-active', parseInt(row.dataset.tier, 10) === pct)
+          row.classList.toggle('is-active', crates >= this.min && parseInt(row.dataset.tier, 10) === pct)
         );
 
         let hint;
@@ -83,7 +84,8 @@ if (!customElements.get('pallet-builder')) {
           hint = `Mancano ${this.min - crates} cassette per l'ordine minimo`;
         } else {
           const next = this.tiers.filter(([from]) => from > crates).pop();
-          hint = next ? `Sconto –${pct}% · con altre ${next[0] - crates} cassette passi al –${next[1]}%` : `Sconto –${pct}%`;
+          const now = pct ? `Sconto –${pct}%` : 'Prezzo pieno';
+          hint = next ? `${now} · con altre ${next[0] - crates} cassette passi al –${next[1]}%` : now;
         }
         this.querySelector('[data-hint]').textContent = hint;
         const fill = crates ? ((crates - (pallets - 1) * this.palletSize) / this.palletSize) * 100 : 0;
