@@ -222,6 +222,8 @@
                   {{ block.settings.custom_liquid }}
                 {%- when 'box_builder' -%}
                   {% render 'box-builder', product: product, block: block %}
+                {%- when 'pallet_builder' -%}
+                  {% render 'pallet-builder', product: product, block: block %}
                 {%- when 'collapsible_tab' -%}
                   <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
                     <details id="Details-{{ block.id }}-{{ section.id }}">
@@ -980,6 +982,17 @@
           "id": "share_label",
           "label": "t:sections.main-product.blocks.share.settings.text.label",
           "default": "t:sections.main-product.blocks.share.settings.text.default"
+        }
+      ]
+    },
+    {
+      "type": "pallet_builder",
+      "name": "Agrumi su bancale",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Configuratore a cassette da 10 kg (minimo 22, 48 per bancale): ogni variante è un agrume con il prezzo pieno a cassetta, collegato al prodotto vero tramite il metafield variante \"Prodotto agrume (box su misura)\"."
         }
       ]
     },

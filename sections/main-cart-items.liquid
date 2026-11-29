@@ -248,7 +248,7 @@
                             {%- endif -%}
                             {%- if item.properties._box != blank -%}
                             {%- comment -%} Riga di una box su misura: quantità bloccata, si rimuove tutta la box {%- endcomment -%}
-                            <span class="cart-item__box-qty">{{ item.quantity }} kg</span>
+                            <span class="cart-item__box-qty">{{ item.quantity }}{% if item.properties._bancale != blank %} cassette{% else %} kg{% endif %}</span>
                           </div>
                           <box-remove-button data-box="{{ item.properties._box | escape }}">
                             <button type="button" class="button button--tertiary" aria-label="{{ 'products.product.box_builder.remove' | t | escape }}">
