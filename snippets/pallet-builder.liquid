@@ -19,7 +19,7 @@
   data-min="{{ pallet_min }}"
   data-pallet="{{ pallet_size }}"
   data-tiers="96:30,40:25,22:20"
-  data-money-format="{{ shop.money_with_currency_format | strip_html | escape }}"
+  data-money-format="{{ shop.money_format | strip_html | escape }}"
   {{ block.shopify_attributes }}
 >
   <p class="box-builder__intro">
@@ -100,13 +100,13 @@
     <div class="box-builder__progress" aria-hidden="true"><span class="box-builder__bar"></span></div>
     <div class="box-builder__totals">
       <p class="box-builder__filled">
-        <strong data-crates>0</strong> cassette · <span data-kg>0</span> kg · <span data-pallets>0</span> bancali
+        <strong data-crates>0</strong> cassette · <span data-kg>0</span> kg · <span data-pallets>0 bancali</span>
         <span class="box-builder__remaining" data-hint aria-live="polite"></span>
       </p>
       <p class="box-builder__total">
         <span class="box-builder__total-label">Totale</span>
         <s data-total-full hidden></s>
-        <strong data-total>{{ 0 | money_with_currency }}</strong>
+        <strong data-total>{{ 0 | money }}</strong>
         <span class="box-builder__shipping">Spedizione inclusa</span>
       </p>
     </div>

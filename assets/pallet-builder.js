@@ -68,7 +68,7 @@ if (!customElements.get('pallet-builder')) {
         const pallets = crates ? Math.ceil(crates / this.palletSize) : 0;
         this.querySelector('[data-crates]').textContent = crates;
         this.querySelector('[data-kg]').textContent = crates * 10;
-        this.querySelector('[data-pallets]').textContent = pallets;
+        this.querySelector('[data-pallets]').textContent = `${pallets} ${pallets === 1 ? 'bancale' : 'bancali'}`;
         this.querySelector('[data-total]').textContent = this.formatMoney(totalCents);
         const fullEl = this.querySelector('[data-total-full]');
         fullEl.hidden = !pct;
