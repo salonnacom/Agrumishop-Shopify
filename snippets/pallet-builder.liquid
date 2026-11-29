@@ -1,5 +1,5 @@
 {% comment %}
-  Agrumi su bancale: il cliente compone l'ordine a cassette di legno (circa 9,5 kg di agrumi, 10 kg di peso spedizione), minimo 6, fino a 48 per bancale; da 22 cassette sconti a fasce.
+  Agrumi su bancale: il cliente compone l'ordine a cassette di legno (circa 9,5 kg di agrumi, 10 kg di peso spedizione), minimo 8, fino a 48 per bancale; da 22 cassette sconti a fasce.
   Ogni variante del prodotto è un agrume con il prezzo pieno a cassetta, spedizione inclusa; il metafield variante
   custom.prodotto_origine punta al prodotto vero (foto e disponibilità).
   Gli sconti a fasce sono sconti automatici Shopify sul prodotto: le fasce qui sotto servono solo a mostrare il prezzo
@@ -9,7 +9,7 @@
   - product: {Object}
   - block: {Object}
 {% endcomment %}
-{%- assign pallet_min = 6 -%}
+{%- assign pallet_min = 8 -%}
 {%- assign pallet_size = 48 -%}
 {{ 'component-box-builder.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'pallet-builder.js' | asset_url }}" defer="defer"></script>
@@ -33,7 +33,7 @@
       <tr><th>Cassette</th><th>Sconto</th></tr>
     </thead>
     <tbody>
-      <tr data-tier="0"><td>da 6 a 21</td><td>prezzo pieno</td></tr>
+      <tr data-tier="0"><td>da {{ pallet_min }} a 21</td><td>prezzo pieno</td></tr>
       <tr data-tier="20"><td>da 22 a 39</td><td>–20%</td></tr>
       <tr data-tier="25"><td>da 40 a 95</td><td>–25%</td></tr>
       <tr data-tier="30"><td>da 96</td><td>–30%</td></tr>
