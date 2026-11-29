@@ -53,19 +53,21 @@ if (!customElements.get('pallet-builder')) {
         const crates = this.total;
         const pct = this.discountFor(crates);
         let fullCents = 0;
+        let totalCents = 0;
 
         this.items.forEach((item) => {
           const qty = this.qty(item);
           const price = parseInt(item.dataset.price, 10);
           fullCents += qty * price;
+          // come Shopify: sconto per cassetta arrotondato per difetto al centesimo
+          const unit = price - Math.floor((price * pct) / 100);
+          totalCents += qty * unit;
           item.querySelector('[data-step="-1"]').disabled = qty === 0;
           item.classList.toggle('box-builder__item--selected', qty > 0);
-          const unit = pct ? Math.round((price * (100 - pct)) / 100) : price;
           item.querySelector('[data-unit]').textContent = this.formatMoney(unit);
           item.querySelector('[data-full]').hidden = !pct;
         });
 
-        const totalCents = Math.round((fullCents * (100 - pct)) / 100);
         const pallets = crates ? Math.ceil(crates / this.palletSize) : 0;
         this.querySelector('[data-crates]').textContent = crates;
         this.querySelector('[data-kg]').textContent = crates ? `circa ${Math.round(crates * this.kgPerCrate)}` : '0';
