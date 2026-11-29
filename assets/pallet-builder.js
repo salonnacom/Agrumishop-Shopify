@@ -68,7 +68,7 @@ if (!customElements.get('pallet-builder')) {
         const totalCents = Math.round((fullCents * (100 - pct)) / 100);
         const pallets = crates ? Math.ceil(crates / this.palletSize) : 0;
         this.querySelector('[data-crates]').textContent = crates;
-        this.querySelector('[data-kg]').textContent = `circa ${Math.round(crates * this.kgPerCrate)}`;
+        this.querySelector('[data-kg]').textContent = crates ? `circa ${Math.round(crates * this.kgPerCrate)}` : '0';
         this.querySelector('[data-pallets]').textContent = `${pallets} ${pallets === 1 ? 'bancale' : 'bancali'}`;
         this.querySelector('[data-total]').textContent = this.formatMoney(totalCents);
         const fullEl = this.querySelector('[data-total-full]');
