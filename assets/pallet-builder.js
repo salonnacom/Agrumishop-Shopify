@@ -1,5 +1,5 @@
 /* Agrumi su bancale (snippets/pallet-builder.liquid): cassette da 10 kg, minimo data-min, data-pallet cassette per
-   bancale, sconto a fasce (data-tiers "min:percentuale,..."). Tutte le righe vanno al carrello insieme con _box e _bancale. */
+   bancale, sconto a fasce in euro per cassetta (data-tiers "min:centesimi,..."). Tutte le righe vanno al carrello insieme con _box e _bancale. */
 if (!customElements.get('pallet-builder')) {
   customElements.define(
     'pallet-builder',
@@ -51,7 +51,7 @@ if (!customElements.get('pallet-builder')) {
 
       update() {
         const crates = this.total;
-        const pct = this.discountFor(crates);
+        const off = this.discountFor(crates);
         let fullCents = 0;
         let totalCents = 0;
 
@@ -59,13 +59,13 @@ if (!customElements.get('pallet-builder')) {
           const qty = this.qty(item);
           const price = parseInt(item.dataset.price, 10);
           fullCents += qty * price;
-          // come Shopify: sconto per cassetta arrotondato per difetto al centesimo
-          const unit = price - Math.floor((price * pct) / 100);
+          // sconto automatico Shopify a importo fisso su ogni cassetta
+          const unit = Math.max(price - off, 0);
           totalCents += qty * unit;
           item.querySelector('[data-step="-1"]').disabled = qty === 0;
           item.classList.toggle('box-builder__item--selected', qty > 0);
           item.querySelector('[data-unit]').textContent = this.formatMoney(unit);
-          item.querySelector('[data-full]').hidden = !pct;
+          item.querySelector('[data-full]').hidden = !off;
         });
 
         const pallets = crates ? Math.ceil(crates / this.palletSize) : 0;
@@ -74,11 +74,11 @@ if (!customElements.get('pallet-builder')) {
         this.querySelector('[data-pallets]').textContent = `${pallets} ${pallets === 1 ? 'bancale' : 'bancali'}`;
         this.querySelector('[data-total]').textContent = this.formatMoney(totalCents);
         const fullEl = this.querySelector('[data-total-full]');
-        fullEl.hidden = !pct;
+        fullEl.hidden = !off;
         fullEl.textContent = this.formatMoney(fullCents);
 
         this.querySelectorAll('.pallet-builder__tiers tr[data-tier]').forEach((row) =>
-          row.classList.toggle('is-active', crates >= this.min && parseInt(row.dataset.tier, 10) === pct)
+          row.classList.toggle('is-active', crates >= this.min && parseInt(row.dataset.tier, 10) === off)
         );
 
         let hint;
@@ -86,8 +86,8 @@ if (!customElements.get('pallet-builder')) {
           hint = `Mancano ${this.min - crates} cassette per l'ordine minimo`;
         } else {
           const next = this.tiers.filter(([from]) => from > crates).pop();
-          const now = pct ? `Sconto –${pct}%` : 'Prezzo pieno';
-          hint = next ? `${now} · con altre ${next[0] - crates} cassette passi al –${next[1]}%` : now;
+          const now = off ? `Sconto –${off / 100} € a cassetta` : 'Prezzo pieno';
+          hint = next ? `${now} · con altre ${next[0] - crates} cassette passi a –${next[1] / 100} € a cassetta` : now;
         }
         this.querySelector('[data-hint]').textContent = hint;
         const fill = crates ? ((crates - (pallets - 1) * this.palletSize) / this.palletSize) * 100 : 0;
