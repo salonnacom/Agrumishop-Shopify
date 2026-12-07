@@ -603,9 +603,58 @@
         "padding_top": 24,
         "padding_bottom": 24
       }
+    },
+    "image_banner_natale": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_natale": {
+          "type": "heading",
+          "settings": {
+            "heading": "Il Box di Natale: clementine e arance Navel",
+            "heading_size": "h1"
+          }
+        },
+        "text_natale": {
+          "type": "text",
+          "settings": {
+            "text": "Una cassetta di clementine senza semi e una di arance Navel, 15 kg ciascuna, a 49,90 € invece di 62 €. Spedizione inclusa.",
+            "text_style": "body"
+          }
+        },
+        "buttons_natale": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Scopri il Box di Natale",
+            "button_link_1": "shopify://products/box-di-natale-clementine-arance-navel",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_natale",
+        "text_natale",
+        "buttons_natale"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/testata-natale-2026.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-left",
+        "desktop_content_alignment": "left",
+        "show_text_box": false,
+        "color_scheme": "accent-2",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "left",
+        "show_text_below": true
+      }
     }
   },
   "order": [
+    "image_banner_natale",
     "image_banner",
     "featured_collection",
     "ba081ae9-5cb0-4539-bce4-54e58521f7ce",
