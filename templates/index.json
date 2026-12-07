@@ -646,10 +646,11 @@
         "desktop_content_position": "bottom-center",
         "desktop_content_alignment": "center",
         "show_text_box": false,
-        "color_scheme": "accent-2",
+        "color_scheme": "scheme-nero",
         "stack_images_on_mobile": false,
         "mobile_content_alignment": "left",
-        "show_text_below": true
+        "show_text_below": true,
+        "image_mobile": "shopify://shop_images/box-di-natale-clementine-arance-navel.jpg"
       }
     }
   },

@@ -23,6 +23,19 @@
   {%- endstyle -%}
 {%- endif -%}
 
+{%- if section.settings.image_mobile != blank -%}
+  {%- style -%}
+    @media screen and (max-width: 749px) {
+      #Banner-{{ section.id }} .banner__media {
+        height: auto !important;
+        aspect-ratio: {{ section.settings.image_mobile.aspect_ratio }};
+      }
+      #Banner-{{ section.id }}::before,
+      #Banner-{{ section.id }} .banner__media::before { display: none !important; }
+    }
+  {%- endstyle -%}
+{%- endif -%}
+
 {%- style -%}
   #Banner-{{ section.id }}::after {
     opacity: {{ section.settings.image_overlay_opacity | divided_by: 100.0 }};
@@ -70,6 +83,10 @@
           assign sizes = full_width
         endif
       -%}
+      {%- comment -%} Immagine solo mobile (dal 07/12/2026): se impostata, la principale si vede solo da 750px {%- endcomment -%}
+      {%- if section.settings.image_mobile != blank -%}
+        {%- assign image_class = image_class | append: ' small-hide' -%}
+      {%- endif -%}
       {{
         section.settings.image
         | image_url: width: 3840
@@ -81,6 +98,19 @@
           widths: widths,
           fetchpriority: fetch_priority
       }}
+      {%- if section.settings.image_mobile != blank -%}
+        {{
+          section.settings.image_mobile
+          | image_url: width: 1500
+          | image_tag:
+            width: section.settings.image_mobile.width,
+            height: section.settings.image_mobile.height,
+            class: 'medium-hide large-up-hide',
+            sizes: '100vw',
+            widths: '375, 550, 750, 1100, 1500',
+            fetchpriority: fetch_priority
+        }}
+      {%- endif -%}
     </div>
     {%- comment -%} fuori da .banner__media: il tema forza i figli di .media a tutto riquadro {%- endcomment -%}
     {%- render 'media-ai-badge', media: section.settings.image, corner: 'top' -%}
@@ -197,6 +227,12 @@
       "type": "image_picker",
       "id": "image_2",
       "label": "t:sections.image-banner.settings.image_2.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Immagine solo mobile",
+      "info": "Facoltativa: sostituisce la prima immagine sui telefoni (es. versione quadrata)."
     },
     {
       "type": "range",
