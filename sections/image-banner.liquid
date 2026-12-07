@@ -123,10 +123,14 @@
         {%- case block.type -%}
           {%- when 'heading' -%}
             {%- liquid
-              # Sulla home il titolo del primo banner è l'H1 della pagina (il logo nell'header non è più un H1)
+              # Sulla home l'H1 della pagina è il titolo della testata principale (sezione image_banner), anche se sopra
+              # c'è una testata promozionale (es. image_banner_natale, dal 07/12/2026). Il logo nell'header non è un H1.
               assign heading_tag = 'h2'
-              if request.page_type == 'index' and section.index == 1
-                assign heading_tag = 'h1'
+              if request.page_type == 'index'
+                assign banner_key = section.id | split: '__' | last
+                if banner_key == 'image_banner'
+                  assign heading_tag = 'h1'
+                endif
               endif
             -%}
             <{{ heading_tag }}
