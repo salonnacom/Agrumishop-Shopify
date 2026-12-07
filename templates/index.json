@@ -610,14 +610,14 @@
         "heading_natale": {
           "type": "heading",
           "settings": {
-            "heading": "Il Box di Natale: clementine e arance Navel",
+            "heading": "Il Box di Natale",
             "heading_size": "h1"
           }
         },
         "text_natale": {
           "type": "text",
           "settings": {
-            "text": "Una cassetta di clementine senza semi e una di arance Navel, 15 kg ciascuna, a 49,90 € invece di 62 €. Spedizione inclusa.",
+            "text": "Clementine senza semi + arance Navel, 15 kg ciascuna: 49,90 € con spedizione inclusa.",
             "text_style": "body"
           }
         },

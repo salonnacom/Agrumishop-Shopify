@@ -4,7 +4,8 @@
   Stili inline: un tag <style> dentro lo slide viene mostrato come testo dal tema.
   Accepts:
   - media: {Object}
+  - corner: {String} 'top' = in alto a destra (banner: su mobile il testo va sotto l'immagine), default in basso a destra
 {%- endcomment -%}
 {%- if media.alt contains "generata con l'IA" or media.alt contains 'generata con l&#39;IA' -%}
-  <span class="media-ai-badge" style="position:absolute;right:1rem;bottom:1rem;z-index:2;padding:.2rem .8rem;border-radius:.6rem;background:rgba(0,0,0,.6);color:#fff;font-size:1.2rem;line-height:1.6;pointer-events:none;">Immagine generata con IA</span>
+  <span class="media-ai-badge" style="position:absolute;right:1rem;{% if corner == 'top' %}top:1rem{% else %}bottom:1rem{% endif %};z-index:2;padding:.2rem .8rem;border-radius:.6rem;background:rgba(0,0,0,.6);color:#fff;font-size:1.2rem;line-height:1.6;pointer-events:none;">Immagine generata con IA</span>
 {%- endif -%}
