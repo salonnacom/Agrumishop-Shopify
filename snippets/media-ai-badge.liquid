@@ -1,13 +1,10 @@
 {%- comment -%}
   Trasparenza AI Act (art. 50), dal 07/12/2026: etichetta "Immagine generata con IA" sopra le foto prodotto
   il cui testo alternativo contiene "generata con l'IA" (basta scriverlo nell'alt in admin).
+  Stili inline: un tag <style> dentro lo slide viene mostrato come testo dal tema.
   Accepts:
   - media: {Object}
 {%- endcomment -%}
 {%- if media.alt contains "generata con l'IA" or media.alt contains 'generata con l&#39;IA' -%}
-  <span class="media-ai-badge">Immagine generata con IA</span>
-  <style>
-    .product__media-item { position: relative; }
-    .media-ai-badge { position: absolute; right: 1rem; bottom: 1rem; z-index: 2; padding: .2rem .8rem; border-radius: .6rem; background: rgba(0, 0, 0, .6); color: #fff; font-size: 1.2rem; line-height: 1.6; pointer-events: none; }
-  </style>
+  <span class="media-ai-badge" style="position:absolute;right:1rem;bottom:1rem;z-index:2;padding:.2rem .8rem;border-radius:.6rem;background:rgba(0,0,0,.6);color:#fff;font-size:1.2rem;line-height:1.6;pointer-events:none;">Immagine generata con IA</span>
 {%- endif -%}
