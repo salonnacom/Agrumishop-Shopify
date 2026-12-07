@@ -3,7 +3,7 @@
   Nascosto a chi ha già ordinato (cliente loggato con ordini) e quando WELCOME10 è già applicato al carrello.
   In scheda prodotto il codice si copia negli appunti; nel carrello (dal 12/11/2026) il pulsante "Applica" lo aggiunge
   direttamente al carrello (/cart/update.js discount) e ricarica totali. Nascosto anche se nel carrello c'è già un altro codice
-  (WELCOME10 non è cumulabile). Per toglierlo: rimuovere i render in main-product, main-cart-footer, cart-drawer.
+  (WELCOME10 non è cumulabile). Nascosto anche su scheda/carrello con soli prodotti esclusi dai codici (tipo Promo Natale, Bancale). Per toglierlo: rimuovere i render in main-product, main-cart-footer, cart-drawer.
 {%- endcomment -%}
 {%- liquid
   assign show = true
@@ -20,6 +20,21 @@
       assign show = false
     endif
   endfor
+  # Dal 07/12/2026 i codici valgono solo sulla collezione "prodotti-con-codici-sconto": esclusi i tipi Promo Natale e Bancale
+  assign excluded_types = 'Promo Natale,Bancale' | split: ','
+  if context == 'cart'
+    assign eligible = false
+    for item in cart.items
+      unless excluded_types contains item.product.type
+        assign eligible = true
+      endunless
+    endfor
+    if eligible == false
+      assign show = false
+    endif
+  elsif product and excluded_types contains product.type
+    assign show = false
+  endif
   case request.locale.iso_code
     when 'de'
       assign lead = 'Ihre erste Bestellung?'
