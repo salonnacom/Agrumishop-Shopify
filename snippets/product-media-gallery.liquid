@@ -83,6 +83,7 @@
             constrain_to_viewport: section.settings.constrain_to_viewport,
             lazy_load: false
           %}
+          {%- render 'media-ai-badge', media: featured_media -%}
           {%- render 'media-icons-overlay', section: section, product: product -%}
         </li>
       {%- endif -%}
@@ -122,6 +123,7 @@
               constrain_to_viewport: section.settings.constrain_to_viewport,
               lazy_load: lazy_load
             %}
+            {%- render 'media-ai-badge', media: media -%}
             {%- if media_position == 1 -%}
               {%- render 'media-icons-overlay', section: section, product: product -%}
             {%- endif -%}
