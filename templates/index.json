@@ -626,7 +626,7 @@
           "settings": {
             "button_label_1": "Scopri il Box di Natale",
             "button_link_1": "shopify://products/box-di-natale-clementine-arance-navel",
-            "button_style_secondary_1": false,
+            "button_style_secondary_1": true,
             "button_label_2": "",
             "button_link_2": "",
             "button_style_secondary_2": false
@@ -641,10 +641,10 @@
       "settings": {
         "image": "shopify://shop_images/testata-natale-2026.jpg",
         "image_overlay_opacity": 40,
-        "image_height": "adapt",
+        "image_height": "large",
         "image_behavior": "none",
-        "desktop_content_position": "middle-left",
-        "desktop_content_alignment": "left",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
         "show_text_box": false,
         "color_scheme": "accent-2",
         "stack_images_on_mobile": false,
