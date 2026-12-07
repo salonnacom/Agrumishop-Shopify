@@ -78,6 +78,17 @@
       <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
           {% render 'product-media-gallery', variant_images: variant_images %}
+          {%- comment -%} Trasparenza AI Act (art. 50): metafield prodotto custom.nota_ia, mostrato sotto la galleria {%- endcomment -%}
+          {%- if product.metafields.custom.nota_ia != blank -%}
+            <p class="product__ai-note">
+              <span class="product__ai-note-badge">Immagine IA</span>
+              {{ product.metafields.custom.nota_ia | escape }}
+            </p>
+            <style>
+              .product__ai-note { margin: 1rem 0 0; font-size: 1.3rem; line-height: 1.5; color: rgba(var(--color-foreground), .75); }
+              .product__ai-note-badge { display: inline-block; margin-right: .4rem; padding: 0 .6rem; border-radius: .4rem; background: rgba(var(--color-foreground), .08); font-weight: 600; }
+            </style>
+          {%- endif -%}
         </div>
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           <section
