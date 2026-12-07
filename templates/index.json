@@ -429,7 +429,7 @@
       "type": "apps",
       "blocks": {
         "9f4b1a03-1436-4dce-8a54-be47a83e02e0": {
-          "type": "shopify://apps/google-reviews-rocket/blocks/app-block/d11c8893-a181-4aff-a280-7446d42cec3b",
+          "type": "shopify://apps/ec-google-reviews/blocks/app-block/d11c8893-a181-4aff-a280-7446d42cec3b",
           "settings": {
             "widget_layout": "default"
           }
