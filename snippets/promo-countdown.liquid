@@ -1,0 +1,75 @@
+{%- comment -%}
+  Promo di Natale 2026 (dal 10/12/2026, copia del conto alla rovescia del Black Friday): sopra il pulsante in scheda prodotto
+  fino a domenica 20/12/2026 alle 23:59 (ora italiana). Compare solo se il prodotto è davvero scontato (prezzo barrato),
+  mai sul Box di Natale (tipo Promo Natale, prezzo fisso), e sparisce da solo alla scadenza (server dal 21/12 + browser).
+  Da togliere a fine promo: rimuovere il render in sections/main-product.liquid e questo file.
+{%- endcomment -%}
+{%- liquid
+  assign today_num = 'now' | date: '%Y%m%d' | plus: 0
+  assign show = false
+  if today_num < 20261221 and product.compare_at_price > product.price and product.type != 'Promo Natale'
+    assign show = true
+  endif
+  case request.locale.iso_code
+    when 'de'
+      assign lead = 'Weihnachtsaktion: –15 % nur noch'
+      assign d_label = 'T'
+      assign h_label = 'Std'
+      assign m_label = 'Min'
+      assign s_label = 'Sek'
+      assign last = 'Endet am Sonntag, 20. Dezember, um 23:59 Uhr'
+    when 'en'
+      assign lead = 'Christmas offer: 15% off ends in'
+      assign d_label = 'd'
+      assign h_label = 'h'
+      assign m_label = 'm'
+      assign s_label = 's'
+      assign last = 'Ends Sunday 20 December at 23:59 (Italian time)'
+    else
+      assign lead = 'Promo di Natale: –15% ancora per'
+      assign d_label = 'g'
+      assign h_label = 'h'
+      assign m_label = 'm'
+      assign s_label = 's'
+      assign last = 'Termina domenica 20 dicembre alle 23:59 · ultima spedizione lunedì 21'
+  endcase
+-%}
+{%- if show -%}
+  <div class="promo-countdown" data-end="2026-12-20T23:59:59+01:00" hidden>
+    <span class="promo-countdown__lead">{{ lead }}</span>
+    <span class="promo-countdown__time" aria-live="off">
+      <span><b data-u="d">0</b>{{ d_label }}</span>
+      <span><b data-u="h">00</b>{{ h_label }}</span>
+      <span><b data-u="m">00</b>{{ m_label }}</span>
+      <span><b data-u="s">00</b>{{ s_label }}</span>
+    </span>
+    <span class="promo-countdown__note">{{ last }}</span>
+  </div>
+  <script>
+    (function () {
+      var box = document.currentScript.previousElementSibling;
+      var end = Date.parse(box.dataset.end);
+      var u = {};
+      box.querySelectorAll('[data-u]').forEach(function (el) { u[el.dataset.u] = el; });
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function tick() {
+        var left = Math.floor((end - Date.now()) / 1000);
+        if (left <= 0) { box.remove(); clearInterval(timer); return; }
+        u.d.textContent = Math.floor(left / 86400);
+        u.h.textContent = pad(Math.floor(left % 86400 / 3600));
+        u.m.textContent = pad(Math.floor(left % 3600 / 60));
+        u.s.textContent = pad(left % 60);
+        box.hidden = false;
+      }
+      var timer = setInterval(tick, 1000);
+      tick();
+    })();
+  </script>
+  <style>
+    .promo-countdown { margin: 0 0 1.2rem; padding: 1.1rem 1.4rem; border-radius: 1.2rem; background: #8f0d22; color: #fff; text-align: center; line-height: 1.4; }
+    .promo-countdown__lead { display: block; font-size: 1.6rem; font-weight: 700; letter-spacing: .02rem; }
+    .promo-countdown__time { display: flex; justify-content: center; gap: .8rem; margin: .6rem 0 .4rem; font-size: 1.4rem; color: #f3d6db; }
+    .promo-countdown__time b { display: inline-block; min-width: 2.8rem; margin-right: .2rem; padding: .2rem .5rem; border-radius: .6rem; background: #fff; color: #8f0d22 !important; color: #fff; font-size: 1.9rem; font-variant-numeric: tabular-nums; }
+    .promo-countdown__note { display: block; font-size: 1.3rem; color: #f3d6db; }
+  </style>
+{%- endif -%}
