@@ -1,0 +1,89 @@
+{%- comment -%}
+  Barra avviso spedizioni (es. ultima spedizione prima di Natale).
+  Titolo grande + nota piccola, colori personalizzabili.
+{%- endcomment -%}
+{%- if section.settings.titolo != blank -%}
+  <div
+    class="avviso-spedizioni"
+    role="region"
+    aria-label="{{ section.settings.titolo | escape }}"
+    style="--avviso-bg: {{ section.settings.colore_sfondo }}; --avviso-testo: {{ section.settings.colore_testo }};"
+  >
+    <div class="page-width avviso-spedizioni__inner">
+      <p class="avviso-spedizioni__titolo">{{ section.settings.titolo }}</p>
+      {%- if section.settings.nota != blank -%}
+        <p class="avviso-spedizioni__nota">{{ section.settings.nota }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <style>
+    .avviso-spedizioni {
+      background: var(--avviso-bg);
+      color: var(--avviso-testo);
+      text-align: center;
+    }
+    .avviso-spedizioni__inner {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+    .avviso-spedizioni__titolo {
+      margin: 0;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+    .avviso-spedizioni__nota {
+      margin: 0.3rem 0 0;
+      font-size: 1.25rem;
+      line-height: 1.4;
+      opacity: 0.95;
+    }
+    @media screen and (min-width: 750px) {
+      .avviso-spedizioni__titolo { font-size: 2rem; }
+      .avviso-spedizioni__nota { font-size: 1.35rem; }
+    }
+  </style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Avviso spedizioni",
+  "class": "section-avviso-spedizioni",
+  "settings": [
+    {
+      "type": "text",
+      "id": "titolo",
+      "label": "Titolo",
+      "default": "Ultima spedizione: lunedì 21 dicembre"
+    },
+    {
+      "type": "text",
+      "id": "nota",
+      "label": "Nota (testo piccolo)"
+    },
+    {
+      "type": "color",
+      "id": "colore_sfondo",
+      "label": "Colore sfondo",
+      "default": "#C8102E"
+    },
+    {
+      "type": "color",
+      "id": "colore_testo",
+      "label": "Colore testo",
+      "default": "#FFFFFF"
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "presets": [
+    {
+      "name": "Avviso spedizioni"
+    }
+  ]
+}
+{% endschema %}
