@@ -606,6 +606,7 @@
     },
     "image_banner_natale": {
       "type": "image-banner",
+      "disabled": true,
       "blocks": {
         "heading_natale": {
           "type": "heading",
