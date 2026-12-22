@@ -14,8 +14,8 @@
     "avviso_spedizioni_natale": {
       "type": "avviso-spedizioni",
       "settings": {
-        "titolo": "Ultima spedizione: lunedì 21 dicembre",
-        "nota": "Per ricevere gli agrumi in tempo, ordina prima: con le spedizioni del 21 dicembre, visto il periodo, la consegna entro Natale non è garantita.",
+        "titolo": "Prossima spedizione prevista: lunedì 28 dicembre",
+        "nota": "",
         "colore_sfondo": "#C8102E",
         "colore_testo": "#FFFFFF"
       }
@@ -35,8 +35,7 @@
           "settings": {
             "text": "Sconto 10% sul primo ordine con codice WELCOME10",
             "link": ""
-          },
-          "disabled": true
+          }
         },
         "announcement_gg9Upk": {
           "type": "announcement",
