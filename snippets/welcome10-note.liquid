@@ -8,12 +8,12 @@
 {%- liquid
   assign show = true
   comment
-    Promo di Natale 2026: WELCOME10 in pausa fino al 20/12 (riquadro nascosto). Dal 21/12 riappare da solo: riattivare il codice WELCOME10.
+    Dal 25/12/2026 WELCOME10 disattivato: riquadro nascosto ovunque. Per rimetterlo: riattivare il codice e portare welcome10_attivo a true.
   endcomment
-  assign today_num = 'now' | date: '%Y%m%d' | plus: 0
-  if today_num < 20261221
+  assign welcome10_attivo = false
+  unless welcome10_attivo
     assign show = false
-  endif
+  endunless
   if customer and customer.orders_count > 0
     assign show = false
   endif

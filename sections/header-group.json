@@ -35,7 +35,8 @@
           "settings": {
             "text": "Sconto 10% sul primo ordine con codice WELCOME10",
             "link": ""
-          }
+          },
+          "disabled": true
         },
         "announcement_gg9Upk": {
           "type": "announcement",
