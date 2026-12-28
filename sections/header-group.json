@@ -14,7 +14,7 @@
     "avviso_spedizioni_natale": {
       "type": "avviso-spedizioni",
       "settings": {
-        "titolo": "Prossima spedizione prevista: lunedì 28 dicembre",
+        "titolo": "Prossima spedizione prevista: lunedì 4 gennaio",
         "nota": "Considerato il periodo festivo, le consegne potrebbero subire qualche ritardo.",
         "colore_sfondo": "#C8102E",
         "colore_testo": "#FFFFFF"
